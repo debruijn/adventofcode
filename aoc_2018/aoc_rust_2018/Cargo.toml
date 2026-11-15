@@ -2,6 +2,7 @@
 name = "aoc_rust"
 version = "0.6.0"
 edition = "2021"
+rust-version = "1.83"
 
 [[bin]]
 name = "aoc_rust"

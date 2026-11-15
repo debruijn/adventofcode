@@ -13,6 +13,11 @@ without external packages for pypy).
 Next to this I also want to start experimenting more with using Rust for key performance bottlenecks from within Python.
 An early example of this can be found in the aoc_2018 folder.
 
+The 2018 Rust project in `aoc_2018/aoc_rust_2018` requires Rust 1.83 or newer.
+To check it with the committed dependencies, run `cargo test --locked` from
+that directory (the Rust project currently has no tests). Its Python extension
+can be built with Maturin from the same directory; use a Python 3.10+ environment.
+
 ## Status per year
 - 2015: Done
 - 2016: Done
