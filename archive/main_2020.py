@@ -20,7 +20,7 @@ conf[25] = ['pypy', 1]
 
 interpreters = {'pypy': '../../../PyPy/bin/pypy3.9'}
 
-os.chdir('/home/bert/Coding/git_personal/adventofcode2/aoc_2020')
+os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'aoc_2020'))
 
 
 @timing
