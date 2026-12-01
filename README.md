@@ -29,6 +29,8 @@ can be built with Maturin from the same directory; use a Python 3.10+ environmen
 - 2022: Done (except for using aocd)
 - 2023: Done
 - 2024: Done
+- 2025: Done
+- 2026: Doing
 
 ## General todo's
 Outside simply doing the coding challenges in a reasonable run time, you can (but might not) find other commits as well:

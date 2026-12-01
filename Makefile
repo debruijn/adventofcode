@@ -1,6 +1,6 @@
-DAY=12
+DAY=1
 
-YEAR=2025
+YEAR=2026
 N_EXAMPLES=1
 
 create_year_folder:
