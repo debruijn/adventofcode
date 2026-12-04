@@ -1,7 +1,7 @@
-DAY=3
+DAY=4
 
 YEAR=2026
-N_EXAMPLES=8
+N_EXAMPLES=2
 
 create_year_folder:
 	# Do this once to set up a folder for that year
