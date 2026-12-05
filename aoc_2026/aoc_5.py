@@ -22,15 +22,13 @@ def press_btn(num, btn):
     return num
 
 
-def press_n_buttons(n: int, buttons: list[str], opts: set):
+def press_n_buttons(n: int, buttons: list[str], reachable_nums: set):
     for combo in itertools.product(buttons, repeat=n):
         num = 0
-
         for btn in combo:
             num = press_btn(num, btn)
-
-        opts.add(num)
-    return opts
+        reachable_nums.add(num)
+    return reachable_nums
 
 def run_all(example_run: Union[int, bool]):
 
@@ -38,28 +36,30 @@ def run_all(example_run: Union[int, bool]):
 
     buttons = [x.replace('[', '').replace(']', '') for x in data.split('] [')]
 
-    opts = press_n_buttons(3, buttons, set())
-    opts = press_n_buttons(2, buttons, opts)
-    opts = press_n_buttons(1, buttons, opts)
+    reachable_nums1 = press_n_buttons(3, buttons, set())
+    reachable_nums1 = press_n_buttons(2, buttons, reachable_nums1)
+    reachable_nums1 = press_n_buttons(1, buttons, reachable_nums1)
 
-    result_part1 = sum(opts)
+    result_part1 = sum(reachable_nums1)
 
-    possible_opts = set()
+    reachable_nums2 = set()
     next_opts = [(0, x) for x in buttons]
     while len(next_opts) > 0:
 
         num, btn = next_opts.pop()
         num = press_btn(num, btn)
 
-        if num in possible_opts or num>9999:
+        if num in reachable_nums2 or num > 9999:
             continue
 
-        possible_opts.add(num)
+        reachable_nums2.add(num)
         next_opts.extend([(num, x) for x in buttons])
 
-    result_part2 = sum(possible_opts)
+    result_part2 = sum(reachable_nums2)
 
-    extra_out = {'Number of rows in input': len(data)}  # TODO: create dict of additional things to have them printed
+    extra_out = {'Number of different buttons in input': len(buttons),
+                 'Number of reachable numbers in part 1': len(reachable_nums1),
+                 'Number of reachable numbers in part 2': len(reachable_nums2)}
 
     return result_part1, result_part2, extra_out
 
