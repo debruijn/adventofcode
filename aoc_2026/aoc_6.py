@@ -38,12 +38,16 @@ def get_raw_coordinates(corners, corner_distances, dim):
     first_corner, second_corner = corners[0], corners[1]
     if corner_distances[first_corner][second_corner] != dim - 1:
         second_corner = corners[2]
-    raw_coords = {}
+    raw_coords, middle_light = {}, None
+    middle = (dim - 1) // 2
     for key in corner_distances[first_corner].keys():
         x = (corner_distances[first_corner][key] - corner_distances[second_corner][key] + dim - 1) // 2
         y = corner_distances[first_corner][key] - x
         raw_coords[key] = (x, y)
-    return raw_coords
+
+        if (x, y) == (middle, middle):
+            middle_light = key
+    return raw_coords, middle_light
 
 
 def find_matching_translation(raw_coords, anchor_ids, anchor_coords, translation_options, target):
@@ -80,13 +84,13 @@ def run_all(example_run: Union[int, bool]):
     # Find all distances to 3 of the corners
     corner_distances = {corner: get_corner_distances(neighbours_dict, corner) for corner in corners[:3]}
 
-    # Identify center point by finding point with equal distance to 3 of the corners
-    centerpoint = None
+    # Identify center point by finding point with equal distance to 3 of the corners - old solution since we get if from part 2 now
     dim = int(len(neighbours_dict) ** 0.5)
-    for key in neighbours_dict.keys():
-        if all(corner_distances[corner][key] == dim - 1 for corner in corners[:3]):
-            centerpoint = key
-            break
+    # centerpoint = None
+    # for key in neighbours_dict.keys():
+    #     if all(corner_distances[corner][key] == dim - 1 for corner in corners[:3]):
+    #         centerpoint = key
+    #         break
 
     # Set up input and goals for part 2
     result_part2 = "TODO"
@@ -95,7 +99,7 @@ def run_all(example_run: Union[int, bool]):
     target = 7 if example_run else 2026
 
     # Get raw coordinates, of each point relative to others
-    raw_coords = get_raw_coordinates(corners, corner_distances, dim)
+    raw_coords, centerpoint = get_raw_coordinates(corners, corner_distances, dim)
 
     # Setup all translation options - for 1 of them the points will match (this includes flipping, rotating, etc)
     translation_options = (
