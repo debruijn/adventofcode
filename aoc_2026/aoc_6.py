@@ -73,7 +73,7 @@ def find_matching_translation(raw_coords, anchor_ids, anchor_coords, translation
                 x_factor * x + xy_factor * y + translation[0],
                 yx_factor * x + y_factor * y + translation[1],
             )
-    return 0, 0
+    raise ValueError("No grid orientation and translation matches all anchors")
 
 
 def run_all(example_run: Union[int, bool]):
