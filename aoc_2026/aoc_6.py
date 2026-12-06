@@ -93,7 +93,6 @@ def run_all(example_run: Union[int, bool]):
     #         break
 
     # Set up input and goals for part 2
-    result_part2 = "TODO"
     anchor_ids = (1, 2, 3)
     anchor_coords = [(11, 20), (10, 22), (12, 20)] if example_run else [(47,30), (29, 59), (56, 35)]
     target = 7 if example_run else 2026
